@@ -30,10 +30,11 @@ with open("barang.json", "r", encoding="utf-8") as f:
     barang = json.load(f)
 
 KATEGORI = {
-    "🍜 Makanan & Snack": ["indomie", "mie", "biskuit", "roti", "snack", "kerupuk", "coklat", "permen"],
-    "☕ Minuman": ["kopi", "teh", "aqua", "susu", "minuman", "sirup", "jus"],
+    "🍜 Makanan & Snack": ["indomie", "mie", "biskuit", "roti", "snack", "kerupuk", "coklat", "permen", "beng", "cimol", "taro", "chitato", "silverqueen", "wafer", "keripik", "pop mie"],
+    "☕ Minuman": ["kopi", "teh", "aqua", "susu", "minuman", "sirup", "jus", "minerale", "good day"],
     "🍚 Sembako": ["beras", "minyak", "gula", "telur", "tepung", "garam", "kecap", "saos", "sambal"],
-    "🧼 Rumah Tangga": ["sabun", "shampoo", "deterjen", "odol", "sikat", "tisu", "pewangi", "sunlight", "rinso"],
+    "🧼 Rumah Tangga": ["sabun", "shampoo", "shampo", "deterjen", "odol", "sikat", "tisu", "pewangi", "sunlight", "rinso"],
+}
 }
 
 def kategori_dari(nama):
@@ -47,9 +48,12 @@ def ikon_dari(nama):
     n = nama.lower()
     ikon = {
         "indomie": "🍜", "mie": "🍜", "kopi": "☕", "teh": "🍵",
-        "aqua": "💧", "susu": "🥛", "beras": "🍚", "minyak": "🛢️",
-        "telur": "🥚", "gula": "🍬", "sabun": "🧼", "shampoo": "🧴",
-        "biskuit": "🍪", "roti": "🍞", "kecap": "🍶",
+        "aqua": "💧", "minerale": "💧", "good day": "☕", "susu": "🥛",
+        "beras": "🍚", "minyak": "🛢️", "telur": "🥚", "gula": "🍬",
+        "sabun": "🧼", "shampo": "🧴", "biskuit": "🍪", "roti": "🍞",
+        "kecap": "🍶", "beng": "🍫", "silverqueen": "🍫", "cimol": "🍡",
+        "taro": "🍟", "chitato": "🍟",
+    }
     }
     for kata, emoji in ikon.items():
         if kata in n:
