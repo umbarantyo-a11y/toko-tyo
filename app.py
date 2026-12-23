@@ -2,41 +2,108 @@ import json
 import urllib.parse
 import streamlit as st
 
-# GANTI nomor ini pakai nomor WA toko kamu, format 62 di depan
 NOMOR_WA = "6289516879137"
 
 st.set_page_config(page_title="Toko Tyo", page_icon="🛒", layout="wide")
-st.title("🛒 Toko Tyo")
-st.caption("Katalog barang, harga, dan stok. Klik tombolnya buat pesan lewat WhatsApp.")
+
+st.markdown("""
+<style>
+.header {
+    background: linear-gradient(135deg, #ff7a00, #ffb800);
+    padding: 28px;
+    border-radius: 18px;
+    color: white;
+    text-align: center;
+    margin-bottom: 18px;
+}
+.header h1 { font-size: 44px; margin: 0; }
+.header p { font-size: 17px; margin: 6px 0 0 0; }
+</style>
+<div class="header">
+    <h1>🛒 TOKO TYO</h1>
+    <p>📍 Jl. Raya Babelan, Bekasi &nbsp;|&nbsp; 🕖 Buka tiap hari 07.00 - 21.00 WIB</p>
+    <p>Lihat harga & stok, klik tombolnya, langsung pesan via WhatsApp!</p>
+</div>
+""", unsafe_allow_html=True)
 
 with open("barang.json", "r", encoding="utf-8") as f:
     barang = json.load(f)
 
-cari = st.text_input("🔍 Cari barang...", placeholder="Contoh: indomie, kopi, sabun")
-
-daftar = {
-    nama: data for nama, data in barang.items()
-    if cari.lower() in nama.lower()
+KATEGORI = {
+    "🍜 Makanan & Snack": ["indomie", "mie", "biskuit", "roti", "snack", "kerupuk", "coklat", "permen"],
+    "☕ Minuman": ["kopi", "teh", "aqua", "susu", "minuman", "sirup", "jus"],
+    "🍚 Sembako": ["beras", "minyak", "gula", "telur", "tepung", "garam", "kecap", "saos", "sambal"],
+    "🧼 Rumah Tangga": ["sabun", "shampoo", "deterjen", "odol", "sikat", "tisu", "pewangi", "sunlight", "rinso"],
 }
 
+def kategori_dari(nama):
+    n = nama.lower()
+    for kat, kata in KATEGORI.items():
+        if any(k in n for k in kata):
+            return kat
+    return "📦 Lainnya"
+
+def ikon_dari(nama):
+    n = nama.lower()
+    ikon = {
+        "indomie": "🍜", "mie": "🍜", "kopi": "☕", "teh": "🍵",
+        "aqua": "💧", "susu": "🥛", "beras": "🍚", "minyak": "🛢️",
+        "telur": "🥚", "gula": "🍬", "sabun": "🧼", "shampoo": "🧴",
+        "biskuit": "🍪", "roti": "🍞", "kecap": "🍶",
+    }
+    for kata, emoji in ikon.items():
+        if kata in n:
+            return emoji
+    return "📦"
+
+kol1, kol2, kol3 = st.columns([2, 1, 1])
+with kol1:
+    cari = st.text_input("🔍 Cari barang", placeholder="Contoh: indomie, kopi, sabun")
+with kol2:
+    pilihan_kat = st.selectbox("Kategori", ["Semua"] + list(KATEGORI.keys()) + ["📦 Lainnya"])
+with kol3:
+    urut = st.selectbox("Urutkan", ["Nama A-Z", "Harga termurah", "Harga termahal"])
+
+daftar = []
+for nama, data in barang.items():
+    if cari.lower() not in nama.lower():
+        continue
+    if pilihan_kat != "Semua" and kategori_dari(nama) != pilihan_kat:
+        continue
+    daftar.append((nama, data[0], data[1]))
+
+if urut == "Harga termurah":
+    daftar.sort(key=lambda x: x[1])
+elif urut == "Harga termahal":
+    daftar.sort(key=lambda x: x[1], reverse=True)
+else:
+    daftar.sort(key=lambda x: x[0].lower())
+
+st.caption(f"Menampilkan {len(daftar)} barang")
+
 if not daftar:
-    st.warning("Barang tidak ditemukan.")
+    st.warning("Barang tidak ditemukan. Coba kata lain ya.")
 
 kolom = st.columns(3)
-
-for i, (nama, data) in enumerate(daftar.items()):
-    harga, stok = data[0], data[1]
+for i, (nama, harga, stok) in enumerate(daftar):
     harga_teks = f"Rp{harga:,}".replace(",", ".")
-
     with kolom[i % 3]:
         with st.container(border=True):
-            st.subheader(nama)
+            st.markdown(f"## {ikon_dari(nama)} {nama}")
+            st.caption(kategori_dari(nama))
             st.markdown(f"### {harga_teks}")
 
-            if stok > 0:
-                st.success(f"Stok: {stok}")
+            if stok <= 0:
+                st.error("❌ Stok habis")
+                st.button("Stok Habis", disabled=True, use_container_width=True, key=nama)
+            elif stok <= 5:
+                st.warning(f"⚠️ Sisa {stok}, buruan!")
                 pesan = urllib.parse.quote(f"Halo Toko Tyo, saya mau pesan {nama} ({harga_teks}). Masih ada?")
                 st.link_button("💬 Pesan via WhatsApp", f"https://wa.me/{NOMOR_WA}?text={pesan}", use_container_width=True)
             else:
-                st.error("Stok habis")
-                st.button("Stok Habis", disabled=True, use_container_width=True, key=nama)
+                st.success(f"✅ Stok: {stok}")
+                pesan = urllib.parse.quote(f"Halo Toko Tyo, saya mau pesan {nama} ({harga_teks}). Masih ada?")
+                st.link_button("💬 Pesan via WhatsApp", f"https://wa.me/{NOMOR_WA}?text={pesan}", use_container_width=True)
+
+st.divider()
+st.caption("🛒 Toko Tyo - Jl. Raya Babelan, Bekasi | Buka 07.00 - 21.00 WIB | Harga dapat berubah sewaktu-waktu")
