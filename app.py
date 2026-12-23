@@ -34,7 +34,7 @@ KATEGORI = {
     "☕ Minuman": ["kopi", "teh", "aqua", "susu", "minuman", "sirup", "jus", "minerale", "good day"],
     "🍚 Sembako": ["beras", "minyak", "gula", "telur", "tepung", "garam", "kecap", "saos", "sambal"],
     "🧼 Rumah Tangga": ["sabun", "shampoo", "shampo", "deterjen", "odol", "sikat", "tisu", "pewangi", "sunlight", "rinso"],
-}
+
 }
 
 def kategori_dari(nama):
@@ -54,7 +54,7 @@ def ikon_dari(nama):
         "kecap": "🍶", "beng": "🍫", "silverqueen": "🍫", "cimol": "🍡",
         "taro": "🍟", "chitato": "🍟",
     }
-    }
+    
     for kata, emoji in ikon.items():
         if kata in n:
             return emoji
