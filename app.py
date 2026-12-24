@@ -85,7 +85,7 @@ with kol3:
     urut = st.selectbox("Urutkan", ["Nama A-Z", "Harga termurah", "Harga termahal"])
 
 daftar = []
-for nama, data in harga = barang[nama][0].items():
+for nama, data in barang.items():
     if cari.lower() not in nama.lower():
         continue
     if pilihan_kat != "Semua" and kategori_dari(nama) != pilihan_kat:
@@ -110,7 +110,7 @@ with st.sidebar:
         total = 0
         baris = []
         for nama, qty in st.session_state.keranjang.items():
-            harga = BARANG[nama][0]
+            harga = barang[nama][0]
             total += harga * qty
             baris.append(f"- {nama} x{qty} = Rp{harga*qty:,}".replace(",", "."))
             st.write(f"{nama} x{qty}")
