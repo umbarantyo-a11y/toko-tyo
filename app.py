@@ -81,24 +81,7 @@ with kol1:
 with kol2:
     pilihan_kat = st.selectbox("Kategori", ["Semua"] + list(KATEGORI.keys()) + ["📦 Lainnya"])
 with kol3:
-    st.divider()
-    st.subheader("🛒 Keranjang")
-    if not st.session_state.keranjang:
-        st.caption("Masih kosong")
-    else:
-        total = 0
-        baris = []
-        for nama, qty in st.session_state.keranjang.items():
-            harga = BARANG[nama][0]
-            total += harga * qty
-            baris.append(f"- {nama} x{qty} = Rp{harga*qty:,}".replace(",", "."))
-            st.write(f"{nama} x{qty}")
-        st.markdown(f"### Total: Rp{total:,}".replace(",", "."))
-        pesan = urllib.parse.quote("Halo Toko Tyo, saya mau pesan:\n" + "\n".join(baris) + f"\nTotal: Rp{total:,}".replace(",", "."))
-        st.link_button("💬 Checkout via WhatsApp", f"https://wa.me/{NOMOR_WA}?text={pesan}", use_container_width=True)
-        if st.button("Kosongkan", use_container_width=True):
-            st.session_state.keranjang = {}
-            st.rerun()
+   
     urut = st.selectbox("Urutkan", ["Nama A-Z", "Harga termurah", "Harga termahal"])
 
 daftar = []
@@ -115,7 +98,31 @@ elif urut == "Harga termahal":
     daftar.sort(key=lambda x: x[1], reverse=True)
 else:
     daftar.sort(key=lambda x: x[0].lower())
+st.divider()
+with kol3:
+    urut = st.selectbox("Urutkan", ["Nama A-Z", "Harga termurah", "Harga termahal"])
 
+with st.sidebar:
+    st.divider()
+    st.subheader("🛒 Keranjang")
+    ...    
+st.subheader("🛒 Keranjang")
+    if not st.session_state.keranjang:
+        st.caption("Masih kosong")
+    else:
+        total = 0
+        baris = []
+        for nama, qty in st.session_state.keranjang.items():
+            harga = BARANG[nama][0]
+            total += harga * qty
+            baris.append(f"- {nama} x{qty} = Rp{harga*qty:,}".replace(",", "."))
+            st.write(f"{nama} x{qty}")
+        st.markdown(f"### Total: Rp{total:,}".replace(",", "."))
+        pesan = urllib.parse.quote("Halo Toko Tyo, saya mau pesan:\n" + "\n".join(baris) + f"\nTotal: Rp{total:,}".replace(",", "."))
+        st.link_button("💬 Checkout via WhatsApp", f"https://wa.me/{NOMOR_WA}?text={pesan}", use_container_width=True)
+        if st.button("Kosongkan", use_container_width=True):
+            st.session_state.keranjang = {}
+            st.rerun()
 st.caption(f"Menampilkan {len(daftar)} barang")
 
 if not daftar:
