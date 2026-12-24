@@ -70,13 +70,35 @@ def ikon_dari(nama):
         if kata in n:
             return emoji
     return "📦"
+if "keranjang" not in st.session_state:
+    st.session_state.keranjang = {}
 
+def tambah(nama):
+    st.session_state.keranjang[nama] = st.session_state.keranjang.get(nama, 0) + 1
 kol1, kol2, kol3 = st.columns([2, 1, 1])
 with kol1:
     cari = st.text_input("🔍 Cari barang", placeholder="Contoh: indomie, kopi, sabun")
 with kol2:
     pilihan_kat = st.selectbox("Kategori", ["Semua"] + list(KATEGORI.keys()) + ["📦 Lainnya"])
 with kol3:
+    st.divider()
+    st.subheader("🛒 Keranjang")
+    if not st.session_state.keranjang:
+        st.caption("Masih kosong")
+    else:
+        total = 0
+        baris = []
+        for nama, qty in st.session_state.keranjang.items():
+            harga = BARANG[nama][0]
+            total += harga * qty
+            baris.append(f"- {nama} x{qty} = Rp{harga*qty:,}".replace(",", "."))
+            st.write(f"{nama} x{qty}")
+        st.markdown(f"### Total: Rp{total:,}".replace(",", "."))
+        pesan = urllib.parse.quote("Halo Toko Tyo, saya mau pesan:\n" + "\n".join(baris) + f"\nTotal: Rp{total:,}".replace(",", "."))
+        st.link_button("💬 Checkout via WhatsApp", f"https://wa.me/{NOMOR_WA}?text={pesan}", use_container_width=True)
+        if st.button("Kosongkan", use_container_width=True):
+            st.session_state.keranjang = {}
+            st.rerun()
     urut = st.selectbox("Urutkan", ["Nama A-Z", "Harga termurah", "Harga termahal"])
 
 daftar = []
@@ -110,7 +132,7 @@ for i, (nama, harga, stok) in enumerate(daftar):
             st.markdown(f"## {ikon_dari(nama)} {nama}")
             st.caption(kategori_dari(nama))
             st.markdown(f"### {harga_teks}")
-
+            st.button("＋ Keranjang", key=f"add-{nama}", disabled=stok <= 0, on_click=tambah, args=(nama,), use_container_width=True)
             if stok <= 0:
                 st.error("❌ Stok habis")
                 st.button("Stok Habis", disabled=True, use_container_width=True, key=nama)
