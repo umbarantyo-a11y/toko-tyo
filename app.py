@@ -1,8 +1,18 @@
 import json
 import urllib.parse
-import streamlit as st
+import streamlit as st 
+import os
+import re
 
 NOMOR_WA = "6289516879137"
+
+def cari_foto(nama):
+    slug = re.sub(r"[^a-z0-9]+", "-", nama.lower()).strip("-")
+    for ext in [".jpg", ".jpeg", ".png", ".webp"]:
+        path = f"foto/{slug}{ext}"
+        if os.path.exists(path):
+            return path
+    return None
 
 st.set_page_config(page_title="Toko Tyo", page_icon="🛒", layout="wide")
 
@@ -93,6 +103,9 @@ for i, (nama, harga, stok) in enumerate(daftar):
     harga_teks = f"Rp{harga:,}".replace(",", ".")
     with kolom[i % 3]:
         with st.container(border=True):
+            foto = cari_foto(nama)
+            if foto:
+                st.image(foto, use_container_width=True)
             st.markdown(f"## {ikon_dari(nama)} {nama}")
             st.caption(kategori_dari(nama))
             st.markdown(f"### {harga_teks}")
