@@ -91,7 +91,7 @@ for nama, data in barang.items():
     if pilihan_kat != "Semua" and kategori_dari(nama) != pilihan_kat:
         continue
     daftar.append((nama, data[0], data[1]))
-
+    urut = st.selectbox("Urutkan", ["Nama A-Z", "Harga termurah", "Harga termahal"])
 if urut == "Harga termurah":
     daftar.sort(key=lambda x: x[1])
 elif urut == "Harga termahal":
@@ -100,13 +100,11 @@ else:
     daftar.sort(key=lambda x: x[0].lower())
 st.divider()
 with kol3:
-    urut = st.selectbox("Urutkan", ["Nama A-Z", "Harga termurah", "Harga termahal"])
 
 with st.sidebar:
     st.divider()
     st.subheader("🛒 Keranjang")
-    ...    
-st.subheader("🛒 Keranjang")
+
     if not st.session_state.keranjang:
         st.caption("Masih kosong")
     else:
