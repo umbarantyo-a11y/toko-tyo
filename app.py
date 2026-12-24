@@ -28,6 +28,7 @@ st.markdown("""
 }
 .header h1 { font-size: 44px; margin: 0; }
 .header p { font-size: 17px; margin: 6px 0 0 0; }
+[data-testid="stImage"] img { height: 180px; object-fit: cover; border-radius: 12px; }
 </style>
 <div class="header">
     <h1>🛒 TOKO TYO</h1>
