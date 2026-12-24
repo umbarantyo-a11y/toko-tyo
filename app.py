@@ -99,7 +99,6 @@ elif urut == "Harga termahal":
 else:
     daftar.sort(key=lambda x: x[0].lower())
 st.divider()
-with kol3:
 
 with st.sidebar:
     st.divider()
