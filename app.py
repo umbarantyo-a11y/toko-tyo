@@ -14,8 +14,9 @@ def cari_foto(nama):
             return path
     return None
 
-st.set_page_config(page_title="Toko Tyo", page_icon="🛒", layout="wide")
 
+st.set_page_config(page_title="Toko Tyo", page_icon="🛒", layout="wide")
+st.image("banner.jpeg", use_container_width=True)
 st.markdown("""
 <style>
 .header {
@@ -100,7 +101,9 @@ else:
     daftar.sort(key=lambda x: x[0].lower())
 st.divider()
 
+    
 with st.sidebar:
+    st.image("logo.jpeg", use_container_width=True)
     st.divider()
     st.subheader("🛒 Keranjang")
 
