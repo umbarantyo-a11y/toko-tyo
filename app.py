@@ -30,6 +30,7 @@ st.markdown("""
 .header h1 { font-size: 44px; margin: 0; }
 .header p { font-size: 17px; margin: 6px 0 0 0; }
 [data-testid="stImage"] img { height: 180px; width: 100%; object-fit: contain; background: white; border-radius: 12px; }
+[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:first-child img { height: auto !important; object-fit: cover !important; }
 </style>
 <div class="header">
     <h1>🛒 TOKO TYO</h1>
