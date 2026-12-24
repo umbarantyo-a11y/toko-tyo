@@ -85,7 +85,7 @@ with kol3:
     urut = st.selectbox("Urutkan", ["Nama A-Z", "Harga termurah", "Harga termahal"])
 
 daftar = []
-for nama, data in barang.items():
+for nama, data in harga = barang[nama][0].items():
     if cari.lower() not in nama.lower():
         continue
     if pilihan_kat != "Semua" and kategori_dari(nama) != pilihan_kat:
